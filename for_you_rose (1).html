@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050407">
+<title>For You</title>
+<style>
+:root{--pink:#9d174d;--paper:#f3e8cf;--ink:#382a2b}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050407}
+body{font-family:Georgia,'Times New Roman',serif;color:#f7e9e8}
+#scene{position:relative;width:100%;height:100%;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#170b15 0%,#09060b 42%,#030305 100%)}
+#petals,#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#petals{z-index:1}
+#dust{z-index:5}
+.hint{position:absolute;top:13%;left:0;width:100%;text-align:center;color:#bba5ad;font:10px/1.5 Arial,sans-serif;letter-spacing:3px;opacity:.75}
+.envelope-wrap{position:absolute;z-index:3;left:50%;top:51%;width:min(82vw,340px);height:210px;transform:translate(-50%,-50%);transition:opacity 1.2s,transform 1.2s}
+.envelope{position:absolute;inset:34px 0 0;height:176px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px),linear-gradient(145deg,#77716d,#4c4848 55%,#69615f);border:1px solid #99908a;box-shadow:0 16px 45px #000b;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0}
+.envelope:before{background:linear-gradient(32deg,transparent 49.5%,#a39a92 50%,transparent 50.8%),linear-gradient(148deg,transparent 49.5%,#918780 50%,transparent 50.8%)}
+.envelope:after{background:linear-gradient(145deg,transparent 49%,#77706b 50%,#5d5755 100%);clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap{position:absolute;z-index:4;left:0;top:34px;width:100%;height:100px;background:linear-gradient(160deg,#99918b,#5b5553);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;filter:drop-shadow(0 3px 3px #0008)}
+.seal{position:absolute;z-index:6;left:50%;top:106px;transform:translateX(-50%);font-size:30px;color:#8e163f;text-shadow:0 0 12px #f04b7a66;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{0%,100%{transform:translateX(-50%) scale(1)}15%{transform:translateX(-50%) scale(1.18)}30%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.12)}}
+.letter{position:absolute;z-index:2;left:5%;top:-30px;width:90%;min-height:118px;padding:18px 16px 15px;background:repeating-linear-gradient(0deg,transparent 0 24px,#8b76551a 25px),linear-gradient(135deg,#fff5df,#e9d9b8);color:var(--ink);text-align:center;box-shadow:0 3px 18px #0009;transform:translateY(130px);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.letter p{margin:0;font-size:clamp(12px,3.5vw,16px);line-height:1.65;min-height:82px}
+.letter .tiny-heart{display:block;margin-top:4px;color:#9e214c;font-size:17px}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.open .letter{transform:translateY(-10px)}
+.envelope-wrap.open .seal{opacity:0;transition:opacity .3s}
+.envelope-wrap.dissolve{opacity:0;transform:translate(-50%,-55%) scale(.92);filter:blur(2px)}
+.rose{position:absolute;z-index:4;width:min(76vw,330px);height:min(76vh,560px);left:50%;top:53%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;filter:drop-shadow(0 0 18px #a5164b33)}
+.rose.show{opacity:1}
+.rose svg{width:100%;height:100%;overflow:visible}
+.stem{stroke:#315a3c;stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:360;stroke-dashoffset:360;transition:stroke-dashoffset 2.8s ease}
+.rose.show .stem{stroke-dashoffset:0}
+.leaf{fill:url(#leafGrad);stroke:#24472f;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .8s 1.8s,transform 1.4s 1.8s}
+.rose.show .leaf{opacity:1;transform:scale(1)}
+.bud{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.05);transition:transform 1.8s 2.3s cubic-bezier(.2,.8,.2,1)}
+.rose.show .bud{transform:scale(1)}
+.outer-petal{fill:url(#petalGrad);stroke:#64102f;stroke-width:1.1;transform-box:fill-box;transform-origin:50% 90%;opacity:.96}
+.p1{transform:rotate(-48deg) scale(.2)}.p2{transform:rotate(-24deg) scale(.2)}.p3{transform:rotate(0deg) scale(.2)}.p4{transform:rotate(24deg) scale(.2)}.p5{transform:rotate(48deg) scale(.2)}
+.rose.bloom .p1{animation:open1 1.5s forwards}.rose.bloom .p2{animation:open2 1.5s .15s forwards}.rose.bloom .p3{animation:open3 1.5s .3s forwards}.rose.bloom .p4{animation:open4 1.5s .45s forwards}.rose.bloom .p5{animation:open5 1.5s .6s forwards}
+@keyframes open1{to{transform:rotate(-72deg) scale(1)}}
+@keyframes open2{to{transform:rotate(-36deg) scale(1)}}
+@keyframes open3{to{transform:rotate(0) scale(1)}}
+@keyframes open4{to{transform:rotate(36deg) scale(1)}}
+@keyframes open5{to{transform:rotate(72deg) scale(1)}}
+.inner{fill:#b51d50;stroke:#761036;stroke-width:1;transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity 1s 1s}
+.rose.bloom .inner{opacity:1}
+.rose.bloom{animation:sway 5s ease-in-out infinite 1.5s;transform-origin:50% 75%}
+@keyframes sway{0%,100%{transform:translate(-50%,-50%) rotate(-1.5deg)}50%{transform:translate(-50%,-50%) rotate(1.5deg)}}
+.caption{position:absolute;z-index:6;bottom:9%;left:8%;width:84%;text-align:center;color:#d6a5b5;font-size:clamp(13px,3.5vw,17px);letter-spacing:.4px;opacity:0;transition:opacity 2s}
+.caption.show{opacity:1}
+@media(max-height:650px){.rose{height:70vh}.hint{top:7%}.caption{bottom:4%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main id="scene">
+  <canvas id="petals"></canvas><canvas id="dust"></canvas>
+  <div class="hint" id="hint">A LITTLE SOMETHING FOR YOU</div>
+  <div class="envelope-wrap" id="envelope">
+    <div class="letter"><p id="message"></p><span class="tiny-heart">♥</span></div>
+    <div class="envelope"></div><div class="flap"></div><div class="seal">♥</div>
+  </div>
+  <div class="rose" id="rose" aria-hidden="true">
+    <svg viewBox="0 0 300 520" role="img" aria-label="A blooming red rose">
+      <defs>
+        <linearGradient id="petalGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f05a82"/><stop offset=".45" stop-color="#b51b4c"/><stop offset="1" stop-color="#570b2b"/></linearGradient>
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d9a61"/><stop offset="1" stop-color="#183e2c"/></linearGradient>
+        <radialGradient id="heartGrad"><stop stop-color="#f65a82"/><stop offset="1" stop-color="#710b31"/></radialGradient>
+      </defs>
+      <path class="stem" d="M151 493 C148 410 158 330 151 245 C149 210 155 185 151 160"/>
+      <path class="leaf" d="M151 365 C108 320 65 327 73 354 C84 383 127 383 151 365Z"/>
+      <path class="leaf" d="M153 310 C188 266 231 269 226 296 C221 324 183 331 153 310Z"/>
+      <path class="leaf" d="M150 414 C120 389 96 393 101 414 C108 435 133 434 150 414Z"/>
+      <g class="bud">
+        <path class="outer-petal p1" d="M150 180 C87 166 83 103 121 77 C137 66 151 86 150 112Z"/>
+        <path class="outer-petal p2" d="M150 180 C101 135 113 70 151 61 C177 55 183 87 166 119Z"/>
+        <path class="outer-petal p3" d="M150 180 C133 114 158 58 190 78 C218 96 193 139 166 163Z"/>
+        <path class="outer-petal p4" d="M150 180 C181 115 236 111 245 145 C251 173 211 190 171 183Z"/>
+        <path class="outer-petal p5" d="M150 180 C208 160 248 194 225 222 C204 246 172 215 150 190Z"/>
+        <path class="inner" d="M149 174 C122 143 139 112 162 119 C184 126 179 151 158 164 C181 145 201 161 185 181 C170 199 151 187 149 174Z" fill="url(#heartGrad)"/>
+        <path d="M148 178 C132 199 119 199 111 183 C128 185 137 177 148 178Z" fill="#35603b"/>
+        <path d="M153 179 C168 198 184 199 194 183 C175 187 164 178 153 179Z" fill="#35603b"/>
+      </g>
+    </svg>
+  </div>
+  <div class="caption" id="caption">Just like this flower, you make the world more beautiful. ♡</div>
+</main>
+<script>
+(() => {
+ const message = "You are truly beautiful and wonderful, and I wish I could give you my eyes and my heart so you would know how special and perfect you are.";
+ const envelope = document.getElementById('envelope');
+ const letter = document.querySelector('.letter');
+ const messageEl = document.getElementById('message');
+ const rose = document.getElementById('rose');
+ const caption = document.getElementById('caption');
+ const hint = document.getElementById('hint');
+ const petalCanvas = document.getElementById('petals');
+ const dustCanvas = document.getElementById('dust');
+ const pctx = petalCanvas.getContext('2d');
+ const dctx = dustCanvas.getContext('2d');
+ let W,H,started=false,particles=[],dust=[],dissolving=false;
+ const rand=(a,b)=>Math.random()*(b-a)+a;
+ function resize(){
+   W=innerWidth;H=innerHeight;
+   [petalCanvas,dustCanvas].forEach(c=>{c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;c.style.width=W+'px';c.style.height=H+'px';});
+   pctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+   dctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+   particles=Array.from({length:34},()=>newPetal(true));
+ }
+ function newPetal(initial=false){return{x:rand(0,W),y:initial?rand(0,H):H+20,size:rand(2,6),speed:rand(.25,.85),drift:rand(-.35,.35),rot:rand(0,6.28),spin:rand(-.025,.025),alpha:rand(.35,.85)}}
+ function drawPetals(){
+   pctx.clearRect(0,0,W,H);
+   for(const p of particles){
+     p.y-=p.speed;p.x+=Math.sin(p.y*.012)*.35+p.drift;p.rot+=p.spin;
+     if(p.y<-20)Object.assign(p,newPetal());
+     pctx.save();pctx.translate(p.x,p.y);pctx.rotate(p.rot);pctx.globalAlpha=p.alpha;
+     const g=pctx.createRadialGradient(-p.size*.3,-p.size*.3,0,0,0,p.size*1.5);
+     g.addColorStop(0,'#ff8ba8');g.addColorStop(1,'#76102f');pctx.fillStyle=g;
+     pctx.beginPath();pctx.ellipse(0,0,p.size*.7,p.size*1.35,0,0,Math.PI*2);pctx.fill();pctx.restore();
+   }
+   requestAnimationFrame(drawPetals);
+ }
+ function typeMessage(){
+   let i=0;
+   const timer=setInterval(()=>{messageEl.textContent=message.slice(0,++i);if(i>=message.length)clearInterval(timer)},38);
+ }
+ function makeDust(){
+   const cx=W/2,cy=H*.51;
+   for(let i=0;i<520;i++){
+     const a=rand(0,Math.PI*2),r=rand(15,Math.min(W,H)*.34);
+     dust.push({x:cx+Math.cos(a)*r*.35,y:cy+Math.sin(a)*r*.2,tx:cx+rand(-90,90),ty:cy+rand(-H*.32,H*.32),vx:rand(-2,2),vy:rand(-2,2),life:rand(55,115),s:rand(.5,2.1),h:rand(335,355)});
+   }
+   dissolving=true;animateDust();
+ }
+ function animateDust(){
+   dctx.clearRect(0,0,W,H);
+   let alive=0;
+   for(const d of dust){
+     if(d.life<=0)continue;alive++;
+     d.x+=d.vx;d.y+=d.vy;d.vx*=.985;d.vy*=.985;d.life--;
+     dctx.fillStyle=`hsla(${d.h},85%,${rand(48,72)}%,${Math.min(1,d.life/35)})`;
+     dctx.beginPath();dctx.arc(d.x,d.y,d.s,0,Math.PI*2);dctx.fill();
+   }
+   if(alive)requestAnimationFrame(animateDust);else dctx.clearRect(0,0,W,H);
+ }
+ function start(){
+   if(started)return;started=true;
+   envelope.classList.add('open');hint.style.opacity='0';
+   setTimeout(()=>{typeMessage()},950);
+   // Let the complete message be read before the paper dissolves.
+   setTimeout(()=>{
+     makeDust();envelope.classList.add('dissolve');
+     setTimeout(()=>{rose.classList.add('show')},450);
+     setTimeout(()=>{rose.classList.add('bloom')},3500);
+     setTimeout(()=>caption.classList.add('show'),5900);
+   },10500);
+ }
+ envelope.addEventListener('click',start);
+ // Also allow a tap anywhere on the opening scene.
+ document.getElementById('scene').addEventListener('click',e=>{if(!started && e.target.tagName!=='CANVAS')start()});
+ addEventListener('resize',resize);resize();drawPetals();
+})();
+</script>
+</body>
+</html>
