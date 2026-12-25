@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100914">
+<title>A little flower for you</title>
+<style>
+:root{--pink:#f4a9c2;--wine:#8f3157;--paper:#fff5e9}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;color:#fff4f5;background:#100914}
+#stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#402039 0,#211324 42%,#0d0911 100%)}
+#glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 46%,#f7b4ce18,transparent 48%)}
+#hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.heart{position:absolute;bottom:-50px;color:#f5a8c5;opacity:0;animation:floatUp linear infinite;text-shadow:0 0 14px #f48bb5}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.7}85%{opacity:.55}100%{transform:translateY(-115vh) rotate(35deg) scale(1.2);opacity:0}}
+.sparkle{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe3ed;box-shadow:0 0 9px 3px #f7b5d0;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:.9;transform:scale(1.5)}}
+#intro{position:relative;width:min(88vw,370px);height:330px;display:flex;align-items:flex-end;justify-content:center;transition:opacity 1s,transform 1s}
+#intro.fade{opacity:0;transform:translateY(-20px) scale(.94);pointer-events:none}
+#envelope{position:absolute;z-index:3;bottom:12px;width:100%;height:184px;filter:drop-shadow(0 18px 22px #0009)}
+.env-back{position:absolute;inset:0;border-radius:7px;background:linear-gradient(145deg,#f0ddc7,#c5a98d 55%,#9c7c68);border:1px solid #f9e8d5}
+.env-back:after{content:"";position:absolute;inset:0;border-radius:7px;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff 4.5px,transparent 5px)}
+.env-left{position:absolute;inset:0;background:linear-gradient(35deg,#a98770,#e3c9ac);clip-path:polygon(0 0,50% 58%,0 100%);z-index:2}
+.env-right{position:absolute;inset:0;background:linear-gradient(145deg,#e8d1b5,#a98973);clip-path:polygon(100% 0,50% 58%,100% 100%);z-index:2}
+.env-bottom{position:absolute;inset:0;background:linear-gradient(15deg,#b08e75,#f0d9bd);clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
+#flap{position:absolute;top:0;left:0;width:100%;height:112px;z-index:5;background:linear-gradient(160deg,#f7e7d2,#c4a58a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease}
+#envelope{cursor:pointer}\n#seal{position:absolute;z-index:6;cursor:pointer;top:77px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#ffe5ed;font-size:22px;background:radial-gradient(circle at 35% 30%,#e989a9,#a33b65 70%,#6f2346);box-shadow:0 3px 12px #502039}
+#seal:after{content:"";position:absolute;inset:5px;border:1px solid #ffdce888;border-radius:50%}
+#letter{position:absolute;z-index:2;left:5%;top:10px;width:90%;height:190px;padding:19px 18px;background:linear-gradient(135deg,#fffaf2,#f0dfcd);color:#63424a;text-align:center;border:1px solid #fff7e9;box-shadow:0 8px 22px #0007;transform:translateY(155px);transition:transform 1.5s cubic-bezier(.2,.8,.2,1);cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#letter:before{content:"";position:absolute;inset:8px;border:1px solid #cba98d88;pointer-events:none}
+#letter .frontText{position:relative;font-size:15px;letter-spacing:.4px;line-height:1.5}
+#letter .tap{position:relative;margin-top:12px;font:10px Arial,sans-serif;letter-spacing:2px;color:#a66a79}
+#letter .message{position:relative;display:none;font-size:clamp(13px,3.7vw,16px);line-height:1.58}
+#letter.revealed .frontText,#letter.revealed .tap{display:none}
+#letter.revealed .message{display:block;animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#intro.open #flap{transform:rotateX(180deg);z-index:1}
+#intro.open #letter{z-index:4;transform:translateY(-112px)}
+#intro.open #seal{opacity:0;transition:opacity .2s}
+#flowerScene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(18px) scale(.96);transition:opacity 1.8s,transform 1.8s;pointer-events:none}
+#flowerScene.show{opacity:1;transform:none}
+#flowerTitle{font-size:clamp(19px,5vw,25px);font-weight:normal;letter-spacing:1px;color:#f8c7d7;text-shadow:0 2px 20px #e47ba0aa;margin:0 0 12px}
+#tulip{width:min(76vw,330px);height:min(66vh,490px);overflow:visible;filter:drop-shadow(0 15px 24px #0008)}
+#flowerCaption{margin-top:0;color:#eabacb;font-size:14px;letter-spacing:1px;opacity:.9}
+#restart{position:absolute;bottom:20px;right:18px;border:1px solid #ffffff44;background:#ffffff10;color:#f7d6e1;border-radius:24px;padding:9px 14px;font:10px Arial,sans-serif;letter-spacing:1px;opacity:0;pointer-events:none;transition:opacity .8s}
+#restart.show{opacity:.8;pointer-events:auto}
+.stem{stroke-dasharray:420;stroke-dashoffset:420;animation:growStem 2.4s ease-out .3s forwards}
+@keyframes growStem{to{stroke-dashoffset:0}}
+.leaf{transform-box:fill-box;transform-origin:bottom center;opacity:0;animation:leafIn 1.1s ease-out 1.7s forwards}
+.leaf.second{animation-delay:2s}
+@keyframes leafIn{from{opacity:0;transform:scale(.1) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.petals{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.08);animation:bloom 2.1s cubic-bezier(.2,.8,.2,1) 2.2s forwards}
+@keyframes bloom{to{transform:scaleY(1)}}
+#letter:focus-visible,#restart:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@media(max-height:650px){#intro{transform:scale(.85)}#intro.open{transform:scale(.85)}#flowerTitle{margin-top:12px}#tulip{height:56vh}}
+</style>
+</head>
+<body>
+<main id="stage">
+ <div id="glow"></div><div id="hearts"></div>
+ <section id="intro" aria-label="A letter in an envelope">
+  <div id="letter" role="button" tabindex="0" aria-label="Tap to read the message">
+   <div class="frontText">A little note, just for you ♡</div>
+   <div class="tap">TAP TO OPEN</div>
+   <div class="message">You are truly beautiful and wonderful, and I wish I could give you my eyes and my heart so you would know how special and perfect you are.<br><span style="color:#ad5472">♥</span></div>
+  </div>
+  <div id="envelope">
+   <div class="env-back"></div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div id="flap"></div><div id="seal">♥</div>
+  </div>
+ </section>
+ <section id="flowerScene" aria-label="A pink tulip">
+  <h1 id="flowerTitle">A tulip, just for you</h1>
+  <svg id="tulip" viewBox="0 0 300 440" role="img" aria-label="A beautiful pink tulip with green leaves">
+   <defs>
+    <linearGradient id="stemG" x1="0" x2="1"><stop stop-color="#24543b"/><stop offset=".48" stop-color="#79a66e"/><stop offset="1" stop-color="#244b35"/></linearGradient>
+    <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ab77b"/><stop offset=".45" stop-color="#477c51"/><stop offset="1" stop-color="#1f4934"/></linearGradient>
+    <linearGradient id="petalL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd2df"/><stop offset=".45" stop-color="#f18eaf"/><stop offset="1" stop-color="#b83c70"/></linearGradient>
+    <linearGradient id="petalC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0e8"/><stop offset=".5" stop-color="#f4a0ba"/><stop offset="1" stop-color="#c94c7a"/></linearGradient>
+    <linearGradient id="petalR" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8b5c9"/><stop offset=".5" stop-color="#df6f99"/><stop offset="1" stop-color="#96315f"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+   </defs>
+   <ellipse cx="150" cy="414" rx="58" ry="9" fill="#000" opacity=".22" filter="url(#soft)"/>
+   <path class="stem" d="M151 397 C146 330 158 265 149 184" fill="none" stroke="url(#stemG)" stroke-width="12" stroke-linecap="round"/>
+   <path class="leaf" d="M148 329 C99 310 69 270 76 224 C115 239 151 274 148 329Z" fill="url(#leafG)" stroke="#a2bd83" stroke-opacity=".5" stroke-width="1.5"/>
+   <path class="leaf" d="M153 365 C194 339 228 299 221 257 C180 271 149 313 153 365Z" fill="url(#leafG)" stroke="#a2bd83" stroke-opacity=".5" stroke-width="1.5"/>
+   <path d="M145 324 Q111 278 83 237 M157 355 Q186 307 213 269" fill="none" stroke="#b3c992" stroke-opacity=".6" stroke-width="2"/>
+   <g class="petals">
+    <path d="M150 194 C103 169 89 105 111 57 C139 75 153 116 150 194Z" fill="url(#petalL)" stroke="#ffd9e5" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M151 194 C129 131 139 62 171 29 C194 75 184 146 151 194Z" fill="url(#petalC)" stroke="#ffe1e9" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M151 194 C164 119 201 73 231 69 C239 128 205 177 151 194Z" fill="url(#petalR)" stroke="#ffd2df" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M151 194 C88 178 61 134 76 101 C111 105 142 143 151 194Z" fill="#d95f8b" opacity=".92"/>
+    <path d="M151 194 C207 177 242 140 239 106 C202 107 169 145 151 194Z" fill="#c84b7c" opacity=".94"/>
+    <path d="M150 193 C119 155 116 109 138 67 C151 104 156 151 150 193Z" fill="none" stroke="#ffe6ed" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M153 192 C179 147 196 116 220 91" fill="none" stroke="#ffd5e1" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M150 193 C127 150 106 129 88 119" fill="none" stroke="#ffe0e9" stroke-opacity=".4" stroke-width="2"/>
+    <path d="M150 191 C148 157 152 116 168 58" fill="none" stroke="#fff0f4" stroke-opacity=".35" stroke-width="2"/>
+   </g>
+  </svg>
+  <div id="flowerCaption">A little beauty to remind you how special you are ♡</div>
+ </section>
+ <button id="restart" type="button">START AGAIN ♡</button>
+</main>
+<script>
+(function(){
+ const intro=document.getElementById('intro');
+ const envelope=document.getElementById('envelope');
+ const letter=document.getElementById('letter');
+ const flower=document.getElementById('flowerScene');
+ const restart=document.getElementById('restart');
+ const hearts=document.getElementById('hearts');
+ let paperOut=false, messageShown=false, timers=[];
+ function later(fn,ms){timers.push(setTimeout(fn,ms))}
+ function makeHearts(){
+  hearts.innerHTML='';
+  for(let i=0;i<24;i++){
+   const el=document.createElement('span');
+   el.className='heart';el.textContent=Math.random()>.45?'♥':'♡';
+   el.style.left=(Math.random()*100)+'%';
+   el.style.fontSize=(12+Math.random()*20)+'px';
+   el.style.animationDuration=(8+Math.random()*9)+'s';
+   el.style.animationDelay=(-Math.random()*12)+'s';
+   hearts.appendChild(el);
+  }
+  for(let i=0;i<28;i++){
+   const s=document.createElement('i');s.className='sparkle';
+   s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';
+   s.style.animationDelay=(Math.random()*2)+'s';hearts.appendChild(s);
+  }
+ }
+ function pullOutPaper(){
+  if(paperOut)return;
+  paperOut=true;
+  intro.classList.add('open');
+  letter.setAttribute('aria-label','Tap the letter to reveal the message');
+  letter.querySelector('.tap').textContent='TAP TO READ';
+ }
+ function revealMessage(){
+  if(!paperOut || messageShown)return;
+  messageShown=true;
+  letter.classList.add('revealed');
+  letter.setAttribute('aria-label','Your message');
+  later(()=>{
+   intro.classList.add('fade');
+   flower.classList.add('show');
+  },6500);
+  later(()=>{
+   intro.style.display='none';
+   restart.classList.add('show');
+  },7700);
+ }
+ function start(){
+  timers.forEach(clearTimeout);timers=[];
+  paperOut=false;messageShown=false;
+  intro.classList.remove('open','fade');
+  letter.classList.remove('revealed');
+  letter.setAttribute('aria-label','Tap the envelope to take out the letter');
+  letter.querySelector('.tap').textContent='TAP THE ENVELOPE';
+  flower.classList.remove('show');
+  restart.classList.remove('show');
+  intro.style.display='';flower.style.display='';
+  makeHearts();
+ }
+ envelope.addEventListener('click',pullOutPaper);
+ envelope.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();pullOutPaper()}
+ });
+ letter.addEventListener('click',revealMessage);
+ letter.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();revealMessage()}
+ });
+ restart.addEventListener('click',start);
+ start();
+})();
+</script>
+</body>
+</html>
